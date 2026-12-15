@@ -1,0 +1,60 @@
+# OpenCode Go provider models + subagent Flash selection.
+#
+# This bundle overrides three shipped Host rows by id, the same values that
+# would otherwise be hand-written into the profile's cordis.patch.yml:
+#
+#   llm-pi-ai                    — declare the OpenCode Go provider and its models
+#   agent-default-model          — the default parent model
+#   subagent-model-selection-settings — allow subagents to pick Flash routes
+#
+# The API key is NOT stored here. Each machine supplies OPENCODE_GO_API_KEY
+# (environment variable or the managed .credentials.yaml).
+
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      opencode-go:
+        apiKeyEnv: OPENCODE_GO_API_KEY
+        models:
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1000000
+            maxTokens: 384000
+            input:
+              - text
+          - id: deepseek-v4.1-flash
+            name: DeepSeek V4.1 Flash
+            contextWindow: 1000000
+            maxTokens: 384000
+            input:
+              - text
+              - image
+          - id: deepseek-v4.1-flash-free
+            name: DeepSeek V4.1 Flash Free
+            contextWindow: 200000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+          - id: deepseek-v4.1-flash-fast
+            name: DeepSeek V4.1 Flash Fast
+            contextWindow: 200000
+            maxTokens: 32000
+            input:
+              - text
+
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: opencode-go
+    model: deepseek-v4-pro
+
+- id: subagent-model-selection-settings
+  name: '@deepseek-ai/dsh-tool-subagent/model-selection-settings'
+  config:
+    enabled: true
+    allowedModels:
+      - { provider: opencode-go, model: deepseek-v4.1-flash }
+      - { provider: opencode-go, model: deepseek-v4.1-flash-free }
+      - { provider: opencode-go, model: deepseek-v4.1-flash-fast }

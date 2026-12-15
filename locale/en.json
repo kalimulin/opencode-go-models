@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go models",
+    "description": "Declares the OpenCode Go provider models (DeepSeek V4 Pro and Flash variants) and lets subagents select Flash routes to save tokens on routine work. The API key is supplied per machine via OPENCODE_GO_API_KEY."
+  }
+}

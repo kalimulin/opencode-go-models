@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go models",
+    "description": "Объявляет модели провайдера OpenCode Go (DeepSeek V4 Pro и варианты Flash) и разрешает субагентам выбирать Flash-маршруты, чтобы экономить токены на рутинных задачах. API-ключ задаётся на каждой машине через OPENCODE_GO_API_KEY."
+  }
+}
